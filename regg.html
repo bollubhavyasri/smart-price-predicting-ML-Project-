@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        .container {
+            width: 300px;
+            margin: auto;
+        }
+        input, button {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+        }
+        h2 {
+            text-align: center;
+        }
+        .success {
+            text-align: center;
+            color: green;
+            font-size: 20px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Register</h2>
+
+    <form id="regForm" onsubmit="submitForm(event)">
+        <input type="text" id="firstName" placeholder="First Name" required>
+        <input type="text" id="lastName" placeholder="Last Name" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="text" id="phNo" placeholder="Phone Number" required>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <div id="message" class="success" style="display:none;">
+        Thank You For Registering :)
+    </div>
+</div>
+<script>
+    function submitForm(event) {
+        event.preventDefault();
+        document.getElementById("regForm").style.display = "none";
+        document.getElementById("message").style.display = "block";
+    }
+</script>
+</body>
+</html>
